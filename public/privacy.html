@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Privacy Policy — March Vector</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="all"/>
+<link rel="icon" type="image/svg+xml" href="/assets/march-vector-mark.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="mv-site">
+
+  <nav class="mv-nav" id="nav">
+    <a class="mv-brand" href="/">
+      <svg width="28" height="28" viewBox="0 0 48 48" style="flex-shrink:0" aria-hidden="true">
+        <rect width="48" height="48" rx="10" fill="#1b180f"/>
+        <circle cx="11" cy="24" r="3" fill="#3fa148"/>
+        <path d="M11 24 L36 24 M29 16 L36 24 L29 32" stroke="#fbf8f2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <span class="mv-brand-name">March Vector</span>
+    </a>
+    <div class="mv-nav-links">
+      <a href="/#work">Work</a>
+      <a href="/#about">About</a>
+      <a href="mailto:hello@marchvector.com">Contact</a>
+    </div>
+    <button class="mv-nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navDrawer">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="mv-nav-drawer" id="navDrawer">
+      <a href="/#work">Work</a>
+      <a href="/#about">About</a>
+      <a href="mailto:hello@marchvector.com">Contact</a>
+    </div>
+  </nav>
+
+  <main class="mv-legal">
+    <h1>Privacy Policy</h1>
+    <p class="mv-updated">Last updated: June 15, 2026</p>
+
+    <p><strong>March Vector LLC</strong> ("we", "us") operates the March Vector account service at <code>account.marchvector.com</code> — the shared sign-in and account-management service for the March Vector suite (Tarot, Marionette, Reflex, and Klaxon). This policy explains what we collect, why, and the choices you have.</p>
+
+    <h2>Information we collect</h2>
+    <p>We collect only what's needed to identify you and run your account:</p>
+    <ul>
+      <li><strong>Account profile</strong> — your email address, display name, and (if your sign-in provider supplies one) avatar.</li>
+      <li><strong>Sign-in identities</strong> — when you sign in with a magic link, GitHub, or Google, we record the link between your account and that method (e.g. the provider's account id and the email it asserted). We never receive or store your password for those providers.</li>
+      <li><strong>Sessions and devices</strong> — when you sign in we create a session and record its approximate activity time and the browser user-agent string, so you can review and revoke active sessions.</li>
+      <li><strong>API keys</strong> — keys you create for agents or automation. We store only a one-way hash of each key plus a short visible prefix; the full key is shown to you once and never stored.</li>
+      <li><strong>Organizations and teams</strong> — the organizations you belong to, your role in each, and any teams you're on.</li>
+      <li><strong>Connected applications</strong> — when you authorize an application or agent via OAuth, we record that grant (the client, the organization it acts in, and the scopes) so you can review and revoke it.</li>
+      <li><strong>Plan and entitlement data</strong> — which plan each organization holds for each app, used to enforce limits.</li>
+    </ul>
+    <p>We do not sell your personal information, and we do not use it for advertising.</p>
+
+    <h2>How we use it</h2>
+    <ul>
+      <li>To authenticate you and keep you signed in across the March Vector apps.</li>
+      <li>To manage organizations, team membership, roles, and per-app seats.</li>
+      <li>To issue and validate the tokens that let the suite's apps act on your behalf.</li>
+      <li>To secure your account — detecting and responding to abuse, and letting you review sessions, connected applications, and keys.</li>
+      <li>To send transactional messages such as magic-link sign-in emails and invitations.</li>
+    </ul>
+
+    <h2>How information is shared</h2>
+    <ul>
+      <li><strong>Within the suite.</strong> When you use a March Vector app, that app validates your token with us and receives the identity it needs to serve you (your subject identifier, the active organization, your role, and — for apps that request it — your name and email). It receives this only for organizations and apps you actually use.</li>
+      <li><strong>Sign-in providers.</strong> If you choose GitHub or Google, you authenticate with them directly under their own privacy policies; we receive only the profile fields needed to establish your identity.</li>
+      <li><strong>Service providers.</strong> We use infrastructure and email-delivery providers to operate the service; they process data on our behalf under contract.</li>
+      <li><strong>Legal.</strong> We may disclose information if required by law or to protect the rights, safety, and security of our users and the service.</li>
+    </ul>
+
+    <h2>Cookies</h2>
+    <p>We use a single, strictly-necessary session cookie to keep you signed in. It is <code>HttpOnly</code> and <code>SameSite=Lax</code> and is not used for tracking or advertising. Short-lived signed cookies are also used during sign-in and invitation flows.</p>
+
+    <h2>Retention</h2>
+    <p>We keep account and membership data for as long as your account is active. Sessions and magic links expire automatically and are pruned. Revoked sessions, keys, and grants stop working immediately. When an account or organization is deleted, we remove or anonymize associated personal data except where we must retain it to meet legal obligations.</p>
+
+    <h2>Security</h2>
+    <p>Authentication tokens — sessions and API keys — are stored only as one-way hashes, never in plaintext. Access tokens are opaque and validated server-side, so they can be revoked instantly. Access to production systems is restricted. No system is perfectly secure, but we work to protect your data using industry-standard practices.</p>
+
+    <h2>Your choices and rights</h2>
+    <ul>
+      <li>View and edit your profile, review active sessions, disconnect sign-in methods, and revoke connected applications and API keys from the account portal at <code>account.marchvector.com/account</code>.</li>
+      <li>Request access to, correction of, export of, or deletion of your personal data by contacting us. Depending on where you live, you may have additional rights under laws such as the GDPR or CCPA.</li>
+      <li>Your email address is your identity here; to change it, contact <a href="mailto:support@marchvector.com">support@marchvector.com</a>.</li>
+    </ul>
+
+    <h2>International users</h2>
+    <p>We may process and store information in countries other than where you live. Where required, we use appropriate safeguards for such transfers.</p>
+
+    <h2>Children</h2>
+    <p>The service is not directed to children under 13 (or the minimum age in your jurisdiction), and we do not knowingly collect their personal data.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>We may update this policy from time to time. Material changes will be reflected by the "last updated" date above and, where appropriate, communicated to you.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy: <a href="mailto:privacy@marchvector.com">privacy@marchvector.com</a>. March Vector LLC, governed by the laws of the State of Ohio, United States.</p>
+  </main>
+
+  <footer class="mv-footer">
+    <div class="mv-footer-inner">
+      <div class="mv-footer-brand">
+        <svg width="32" height="32" viewBox="0 0 48 48" style="flex-shrink:0" aria-hidden="true">
+          <circle cx="11" cy="24" r="3" fill="#3fa148"/>
+          <path d="M11 24 L36 24 M29 16 L36 24 L29 32" stroke="#1b180f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <div class="mv-footer-name">March Vector</div>
+      </div>
+      <div class="mv-footer-meta">
+        <a href="mailto:hello@marchvector.com">hello@marchvector.com</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/tos">Terms</a>
+        <span>© 2026 March Vector LLC</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

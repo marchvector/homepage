@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" aria-label="March Vector mark">
+  <rect width="48" height="48" rx="10" fill="#1b180f"></rect>
+  <circle cx="11" cy="24" r="3" fill="#3fa148"></circle>
+  <path d="M11 24 L36 24 M29 16 L36 24 L29 32" stroke="#fbf8f2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+</svg>

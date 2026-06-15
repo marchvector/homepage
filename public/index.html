@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>March Vector — a small technology studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content="March Vector is a small family technology studio building developer tools with care — makers of Klaxon."/>
+<link rel="icon" type="image/svg+xml" href="/assets/march-vector-mark.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="mv-site">
+
+  <nav class="mv-nav" id="nav">
+    <a class="mv-brand" href="/">
+      <svg width="28" height="28" viewBox="0 0 48 48" style="flex-shrink:0" aria-hidden="true">
+        <rect width="48" height="48" rx="10" fill="#1b180f"/>
+        <circle cx="11" cy="24" r="3" fill="#3fa148"/>
+        <path d="M11 24 L36 24 M29 16 L36 24 L29 32" stroke="#fbf8f2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <span class="mv-brand-name">March Vector</span>
+    </a>
+    <div class="mv-nav-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="mailto:hello@marchvector.com">Contact</a>
+    </div>
+    <button class="mv-nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navDrawer">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="mv-nav-drawer" id="navDrawer">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="mailto:hello@marchvector.com">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="mv-section mv-hero">
+    <div class="mv-eyebrow mv-hero-eyebrow">March Vector · est. 2026</div>
+    <h1 class="mv-h1">Forward motion,<br/><em>with direction.</em></h1>
+    <p class="mv-lede">
+      A small technology studio building developer tools with care. We ship deliberately,
+      write documentation we'd actually read, and try to leave the web a little tidier
+      than we found it.
+    </p>
+    <div class="mv-cta-row">
+      <a href="#work" class="mv-btn-primary">See what we make <span>→</span></a>
+      <a href="#about" class="mv-btn-ghost">About the studio</a>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="work" class="mv-section" style="border-top:1px solid var(--mv-border)">
+    <div class="mv-portfolio-head">
+      <h2 class="mv-h2">What we make</h2>
+      <span class="mv-portfolio-meta">1 shipping · more in the works</span>
+    </div>
+    <div class="mv-product-grid">
+      <article class="mv-product-card">
+        <div class="mv-product-head">
+          <div class="mv-prod-id">
+            <svg width="32" height="32" viewBox="0 0 44 44" style="flex-shrink:0" aria-hidden="true">
+              <rect x="6" y="8" width="7" height="28" rx="2" fill="#3182ce"/>
+              <path d="M17 15 Q23 22 17 29" stroke="#3182ce" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+              <path d="M24 11 Q32 22 24 33" stroke="#3182ce" stroke-width="4.6" stroke-linecap="round" fill="none" opacity=".75"/>
+              <path d="M31 7 Q41 22 31 37" stroke="#3182ce" stroke-width="4.6" stroke-linecap="round" fill="none" opacity=".5"/>
+            </svg>
+            <h3>Klaxon</h3>
+          </div>
+          <span class="mv-product-domain">klaxon.sh</span>
+        </div>
+        <p>Rich notifications &amp; acknowledgements. Route items from AI agents and services to the humans who should see them — on any device, in real time.</p>
+        <div class="mv-tags">
+          <span class="mv-tag">Developer tool</span>
+          <span class="mv-tag">MCP-native</span>
+          <span class="mv-tag">Real-time</span>
+        </div>
+      </article>
+      <article class="mv-product-card reserved">
+        <div class="mv-product-head">
+          <div class="mv-prod-id">
+            <svg width="32" height="32" viewBox="0 0 48 48" style="flex-shrink:0" aria-hidden="true">
+              <circle cx="11" cy="24" r="3" fill="#a89f8b"/>
+              <path d="M11 24 L36 24 M29 16 L36 24 L29 32" stroke="#a89f8b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            <h3>Next thing</h3>
+          </div>
+        </div>
+        <p>Space held for the next thing. We take our time between products — careful beats fast.</p>
+        <div class="mv-tags"><span class="mv-tag">Reserved</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="mv-about">
+    <div class="mv-about-inner">
+      <div class="mv-eyebrow">About</div>
+      <div>
+        <p class="mv-about-lead">
+          March Vector is a family studio. The name comes from our daughter's
+          birth month and from the idea that the best work has both a heading
+          and a force behind it.
+        </p>
+        <div class="mv-about-body">
+          We make small, sharp tools for people who build software. We don't
+          raise. We don't rush. We ship things we use ourselves, write about
+          them honestly, and take the next step when it's ready.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="mv-footer">
+    <div class="mv-footer-inner">
+      <div class="mv-footer-brand">
+        <svg width="32" height="32" viewBox="0 0 48 48" style="flex-shrink:0" aria-hidden="true">
+          <circle cx="11" cy="24" r="3" fill="#3fa148"/>
+          <path d="M11 24 L36 24 M29 16 L36 24 L29 32" stroke="#1b180f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <div class="mv-footer-name">March Vector</div>
+      </div>
+      <div class="mv-footer-meta">
+        <a href="mailto:hello@marchvector.com">hello@marchvector.com</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/tos">Terms</a>
+        <span>© 2026 March Vector LLC</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/nav.js"></script>
+</body>
+</html>
