@@ -115,6 +115,27 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--mv-march-500); 
 @container site (max-width: 720px) { .mv-product-grid { grid-template-columns: 1fr; } }
 @container site (max-width: 520px) { .mv-product-card { padding: 22px 20px; } }
 
+/* ---------------- "ALSO IN THE WORKS" GRID ---------------- */
+.mv-works-head { margin: 40px 0 0; font-family: var(--mv-font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mv-paper-500); }
+.mv-works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+/* Soft, understated preview cards — transparent, no shadow, muted ink. They
+   read as "taking shape", distinct from Klaxon's solid shipping card. */
+.mv-work-card { display: flex; flex-direction: column; gap: 9px; padding: 18px 18px 16px; background: transparent; border: 1px solid var(--mv-border); border-radius: var(--mv-r-lg); }
+.mv-work-head { display: flex; align-items: center; gap: 10px; }
+.mv-work-tile { display: grid; place-items: center; width: 26px; height: 26px; flex-shrink: 0; border-radius: var(--mv-r-md); background: var(--mv-paper-200); color: var(--mv-paper-600); font-family: var(--mv-font-display); font-size: 13px; font-weight: 500; }
+.mv-work-name { font-family: var(--mv-font-display); font-size: 18px; font-weight: 500; letter-spacing: -0.01em; color: var(--mv-paper-700); font-variation-settings: "opsz" 28; }
+.mv-work-domain { margin-left: auto; font-family: var(--mv-font-mono); font-size: 11px; color: var(--mv-paper-400); white-space: nowrap; }
+.mv-work-card p { font-size: 13.5px; line-height: 1.55; color: var(--mv-paper-500); margin: 0; }
+@container site (max-width: 720px) { .mv-works-grid { grid-template-columns: 1fr 1fr; } }
+@container site (max-width: 520px) { .mv-works-grid { grid-template-columns: 1fr; } }
+
+/* ---------------- PLATFORM LINE ---------------- */
+.mv-platform { margin-top: 28px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--mv-border); }
+.mv-platform-label { font-family: var(--mv-font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mv-paper-500); }
+.mv-platform-text { font-size: 14px; color: var(--mv-paper-600); }
+.mv-platform-text strong { color: var(--mv-paper-800); font-weight: 600; }
+.mv-platform-text a { color: var(--mv-march-600); text-decoration: none; font-family: var(--mv-font-mono); font-size: 12.5px; }
+
 /* ---------------- ABOUT ---------------- */
 .mv-about { padding: clamp(56px, 8cqw, 80px) clamp(20px, 4cqw, 32px); background: var(--mv-paper-100); border-top: 1px solid var(--mv-border); border-bottom: 1px solid var(--mv-border); }
 .mv-about-inner { max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: 180px 1fr; gap: 48px; }

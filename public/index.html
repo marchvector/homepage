@@ -56,9 +56,11 @@
   <section id="work" class="mv-section" style="border-top:1px solid var(--mv-border)">
     <div class="mv-portfolio-head">
       <h2 class="mv-h2">What we make</h2>
-      <span class="mv-portfolio-meta">1 shipping · more in the works</span>
+      <span class="mv-portfolio-meta">1 shipping · a suite in the works</span>
     </div>
-    <div class="mv-product-grid">
+
+    <!-- Featured / shipping -->
+    <div class="mv-product-grid" style="grid-template-columns:1fr">
       <article class="mv-product-card">
         <div class="mv-product-head">
           <div class="mv-prod-id">
@@ -72,26 +74,59 @@
           </div>
           <span class="mv-product-domain">klaxon.sh</span>
         </div>
-        <p>Rich notifications &amp; acknowledgements. Route items from AI agents and services to the humans who should see them — on any device, in real time.</p>
+        <p>Rich notifications &amp; acknowledgements for AI agents. Agents call MCP tools to notify, ask interactive forms, and coordinate with humans — landing in a web dashboard, a mobile app, and push, in real time.</p>
         <div class="mv-tags">
           <span class="mv-tag">Developer tool</span>
           <span class="mv-tag">MCP-native</span>
           <span class="mv-tag">Real-time</span>
         </div>
       </article>
-      <article class="mv-product-card reserved">
-        <div class="mv-product-head">
-          <div class="mv-prod-id">
-            <svg width="32" height="32" viewBox="0 0 48 48" style="flex-shrink:0" aria-hidden="true">
-              <circle cx="11" cy="24" r="3" fill="#a89f8b"/>
-              <path d="M11 24 L36 24 M29 16 L36 24 L29 32" stroke="#a89f8b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            </svg>
-            <h3>Next thing</h3>
-          </div>
-        </div>
-        <p>Space held for the next thing. We take our time between products — careful beats fast.</p>
-        <div class="mv-tags"><span class="mv-tag">Reserved</span></div>
+    </div>
+
+    <!-- Soft preview of what's in the works -->
+    <div class="mv-works-head">Also in the works</div>
+    <p class="mv-lede" style="font-size:15px;max-width:560px;margin-top:8px">
+      A suite of MCP-native tools for building with agents — taking shape, one careful step at a time.
+    </p>
+    <div class="mv-works-grid">
+      <article class="mv-work-card">
+        <div class="mv-work-head"><span class="mv-work-tile">T</span><span class="mv-work-name">Tarot</span><span class="mv-work-domain">tarot.tools</span></div>
+        <p>A kanban board whose first-class users are agents — they move cards over MCP; humans step in when one asks.</p>
       </article>
+      <article class="mv-work-card">
+        <div class="mv-work-head"><span class="mv-work-tile">R</span><span class="mv-work-name">Reflex</span><span class="mv-work-domain">reflex.watch</span></div>
+        <p>A webhook-to-MCP bridge — GitHub, Jira, and CI events land straight in an agent's context, no polling.</p>
+      </article>
+      <article class="mv-work-card">
+        <div class="mv-work-head"><span class="mv-work-tile">M</span><span class="mv-work-name">Marionette</span></div>
+        <p>Remote browser automation for agents — a shared Playwright fleet driven over a stateless HTTP MCP server.</p>
+      </article>
+      <article class="mv-work-card">
+        <div class="mv-work-head"><span class="mv-work-tile">G</span><span class="mv-work-name">Gestalt</span><span class="mv-work-domain">gestalt.wiki</span></div>
+        <p>A knowledge graph for agents — memories, code, and docs answerable by both similarity and relationships.</p>
+      </article>
+      <article class="mv-work-card">
+        <div class="mv-work-head"><span class="mv-work-tile">S</span><span class="mv-work-name">Scribe</span></div>
+        <p>Durable, agent-authored Markdown with version history and typed links — the write side of the graph.</p>
+      </article>
+      <article class="mv-work-card">
+        <div class="mv-work-head"><span class="mv-work-tile">C</span><span class="mv-work-name">Checkpoint</span></div>
+        <p>Staged human-approval gates for agents — declare a plan, clear each gate with evidence, resume across sessions.</p>
+      </article>
+      <article class="mv-work-card">
+        <div class="mv-work-head"><span class="mv-work-tile">D</span><span class="mv-work-name">Deliberation</span></div>
+        <p>A typed reasoning store for agent panels — positions, critiques, and lineage resolved to one scored verdict.</p>
+      </article>
+      <article class="mv-work-card">
+        <div class="mv-work-head"><span class="mv-work-tile">Sa</span><span class="mv-work-name">Satchel</span></div>
+        <p>A content-addressed artifact store for agents — hand it bytes, get a stable <code style="font-size:12px">cas://</code> handle back.</p>
+      </article>
+    </div>
+
+    <!-- Platform -->
+    <div class="mv-platform">
+      <span class="mv-platform-label">Platform</span>
+      <span class="mv-platform-text"><strong>Account</strong> — one sign-in across the suite: OAuth 2.1 + OpenID Connect identity, organizations, and teams. <a href="https://account.marchvector.com">account.marchvector.com</a></span>
     </div>
   </section>
 
