@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: MPL-2.0
+
+# The homepage is a STATELESS static site — no DB, no secrets, no outbound calls.
+# Runs multiple replicas with a rolling update + PodDisruptionBudget.
+replicaCount: 2
+
+image:
+  repository: ghcr.io/marchvector/homepage
+  # Defaults to the chart's appVersion when empty.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+# Public ghcr image → normally empty. Add a pull secret only if the package is private.
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+deploymentAnnotations: {}
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080   # the Bun static server listens on 8080
+
+# Plain (non-secret) environment. The site needs none; PORT is injected from
+# service.targetPort by the deployment. Add overrides here if ever needed.
+env: {}
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 128Mi
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+# Apex + www. In the marchvector cluster public exposure is normally the
+# Cloudflare tunnel route (registry/apps.yaml) — leave enabled=false there.
+# This Ingress is for clusters that front the site with an IngressClass.
+ingress:
+  enabled: false
+  className: traefik
+  hosts:
+    - marchvector.com
+    - www.marchvector.com
+  annotations: {}
+  tls:
+    enabled: false
+    secretName: ""
+
+# -- NetworkPolicy (opt-in). Ingress: only the ingress-controller namespace and
+# same-namespace pods may reach the http port. Egress: DNS only — the server is
+# fully self-contained and makes NO outbound calls (fonts load in the browser).
+networkPolicy:
+  enabled: false
+  ingressNamespaceLabel: kubernetes.io/metadata.name
+  ingressNamespace: kube-system
+  egress:
+    dnsNamespaceLabel: kubernetes.io/metadata.name
+    dnsNamespace: kube-system
+
+# -- PodDisruptionBudget. Emitted only at replicaCount >= 2 (a PDB on one pod
+# blocks node drains).
+pdb:
+  enabled: true
+  minAvailable: 1
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

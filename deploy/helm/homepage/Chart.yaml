@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MPL-2.0
+apiVersion: v2
+name: homepage
+description: March Vector studio marketing site + legal pages (static, served by a tiny Bun server).
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

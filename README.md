@@ -35,5 +35,20 @@ bun run start    # production
 ```
 
 ## Deploy
-Run-from-source container (`Dockerfile`, `oven/bun` slim). Mirror the auth
-chart/helmfile pattern; route `marchvector.com` (apex + `www`) at the service.
+Mirrors the `auth` repo's conventions so infra's flow is uniform.
+
+- `deploy/Dockerfile` — run-from-source (`oven/bun` slim), read-only-rootfs safe
+  (Bun caches → `/tmp`).
+- `deploy/helm/homepage/` — Helm chart: Deployment (2 replicas, `/healthz`
+  probes), Service, Ingress (apex + `www`), PodDisruptionBudget, opt-in
+  NetworkPolicy. No DB/secret/signing-key/controller — it's a stateless static
+  site.
+- `.github/workflows/ci.yml` — boot-and-smoke (every route 200) + `helm lint`.
+- `.github/workflows/release.yml` — on a `v*` tag: smoke → build/push
+  `ghcr.io/marchvector/homepage` image → publish the OCI Helm chart
+  (`oci://ghcr.io/marchvector/charts`) → GitHub release. Same shape as auth.
+
+Cut a release with `git tag v0.1.0 && git push origin v0.1.0`; infra then runs a
+helmfile release pointing at the published chart and routes `marchvector.com`
+(apex + `www`) at the service. This is the apex that
+`account.marchvector.com/privacy|/tos` redirect to — keep both live together.

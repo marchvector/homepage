@@ -1,0 +1,23 @@
+marchvector-homepage {{ .Chart.AppVersion }} installed as release "{{ .Release.Name }}" in namespace "{{ .Release.Namespace }}".
+
+Service: {{ include "homepage.fullname" . }} ({{ .Values.service.type }}) on port {{ .Values.service.port }} → :{{ .Values.service.targetPort }}.
+Replicas: {{ .Values.replicaCount }} (stateless static site).
+
+Smoke:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "homepage.fullname" . }} 8080:{{ .Values.service.port }}
+  curl localhost:8080/healthz
+  curl -I localhost:8080/        # studio homepage
+  curl -I localhost:8080/privacy # forwarded from account.marchvector.com/privacy
+  curl -I localhost:8080/tos
+
+{{- if .Values.ingress.enabled }}
+
+Ingress ({{ .Values.ingress.className }}) for: {{ join ", " .Values.ingress.hosts }}.
+{{- else }}
+
+NOTE: ingress is off. Expose via the Cloudflare tunnel route (registry/apps.yaml)
+or enable the Ingress: --set ingress.enabled=true --set ingress.tls.enabled=true
+{{- end }}
+
+This is the apex (marchvector.com) that account.marchvector.com/privacy|/tos
+301-redirect to — keep both live together.

@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: MPL-2.0
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+  packages: write # required to push to GHCR
+
+jobs:
+  smoke:
+    name: Boot & smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Boot the server and check routes
+        run: |
+          PORT=8080 bun run src/serve.ts &
+          for i in $(seq 1 40); do curl -sf -o /dev/null http://localhost:8080/healthz && break; sleep 0.25; done
+          set -e
+          curl -sf -o /dev/null http://localhost:8080/
+          curl -sf -o /dev/null http://localhost:8080/privacy
+          curl -sf -o /dev/null http://localhost:8080/tos
+      - name: helm lint
+        run: helm lint deploy/helm/homepage
+
+  image:
+    name: Build and push image
+    needs: smoke
+    runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+      version: ${{ steps.meta.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Derive image tags
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/homepage
+          tags: |
+            type=semver,pattern={{version}}
+            type=raw,value=latest,enable=${{ !contains(github.ref_name, '-') }}
+      - name: Build and push
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  helm:
+    name: Publish Helm chart
+    needs: image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Login to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io -u ${{ github.actor }} --password-stdin
+      - name: Sync chart version to release tag
+        # The chart's appVersion → image.tag default, so chart + image stay in lockstep.
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          yq -i ".version = \"$VERSION\" | .appVersion = \"$VERSION\"" deploy/helm/homepage/Chart.yaml
+      - name: Package Helm chart
+        run: helm package deploy/helm/homepage --destination /tmp/helm-charts
+      - name: Push Helm chart to OCI
+        run: helm push /tmp/helm-charts/homepage-*.tgz oci://ghcr.io/${{ github.repository_owner }}/charts
+
+  release:
+    name: Publish release
+    needs: image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write image reference
+        run: |
+          cat > image.txt <<EOF
+          Image: ghcr.io/${{ github.repository_owner }}/homepage:${{ needs.image.outputs.version }}
+          Digest: ${{ needs.image.outputs.digest }}
+          EOF
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          files: image.txt
+          fail_on_unmatched_files: true

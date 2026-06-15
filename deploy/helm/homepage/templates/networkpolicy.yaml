@@ -1,0 +1,53 @@
+{{- /* SPDX-License-Identifier: MPL-2.0 */ -}}
+{{- /*
+NetworkPolicy — opt-in (networkPolicy.enabled).
+
+Ingress: only the ingress-controller namespace and same-namespace pods may reach
+the http port.
+
+Egress: DNS only. The homepage server is fully self-contained — it serves static
+files and makes NO outbound calls (web fonts load in the visitor's browser, not
+from the pod). Requires a NetworkPolicy-capable CNI (k3s ships one).
+*/ -}}
+{{- if .Values.networkPolicy.enabled }}
+{{- $ns := .Release.Namespace }}
+{{- $nsLabel := .Values.networkPolicy.ingressNamespaceLabel }}
+{{- $ingNs := .Values.networkPolicy.ingressNamespace }}
+{{- $egress := .Values.networkPolicy.egress }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "homepage.fullname" . }}
+  labels:
+    {{- include "homepage.labels" . | nindent 4 }}
+    app.kubernetes.io/component: homepage
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "homepage.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: homepage
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              {{ $nsLabel }}: {{ $ingNs | quote }}
+        - namespaceSelector:
+            matchLabels:
+              {{ $nsLabel }}: {{ $ns | quote }}
+      ports:
+        - port: {{ .Values.service.targetPort }}
+  egress:
+    # DNS resolution only — nothing else is needed.
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              {{ $egress.dnsNamespaceLabel }}: {{ $egress.dnsNamespace | quote }}
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+{{- end }}
