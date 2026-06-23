@@ -9,7 +9,7 @@ on:
 jobs:
   smoke:
     name: Boot & smoke
-    runs-on: ubuntu-latest
+    runs-on: marchvector
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -30,7 +30,7 @@ jobs:
 
   chart:
     name: Helm lint
-    runs-on: ubuntu-latest
+    runs-on: marchvector
     steps:
       - uses: actions/checkout@v4
       - name: helm lint
