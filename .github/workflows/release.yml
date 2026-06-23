@@ -13,7 +13,7 @@ permissions:
 jobs:
   smoke:
     name: Boot & smoke
-    runs-on: ubuntu-latest
+    runs-on: marchvector
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -33,7 +33,7 @@ jobs:
   image:
     name: Build and push image
     needs: smoke
-    runs-on: ubuntu-latest
+    runs-on: marchvector
     outputs:
       digest: ${{ steps.push.outputs.digest }}
       version: ${{ steps.meta.outputs.version }}
@@ -69,7 +69,7 @@ jobs:
   helm:
     name: Publish Helm chart
     needs: image
-    runs-on: ubuntu-latest
+    runs-on: marchvector
     permissions:
       contents: read
       packages: write
@@ -90,7 +90,7 @@ jobs:
   release:
     name: Publish release
     needs: image
-    runs-on: ubuntu-latest
+    runs-on: marchvector
     steps:
       - uses: actions/checkout@v4
       - name: Write image reference
