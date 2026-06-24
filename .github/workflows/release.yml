@@ -7,8 +7,7 @@ on:
       - "v*"
 
 permissions:
-  contents: write
-  packages: write # required to push to GHCR
+  contents: write # for the GitHub release; image + chart go to the in-cluster registry (anonymous)
 
 jobs:
   smoke:
@@ -40,17 +39,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3
-      - name: Log in to GHCR
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+      # In-cluster registry (registry.ottercoders.dev) — LAN/in-cluster-only, anonymous
+      # push from the self-hosted runner; no registry login needed.
       - name: Derive image tags
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ghcr.io/${{ github.repository_owner }}/homepage
+          images: registry.ottercoders.dev/marchvector/homepage
           tags: |
             type=semver,pattern={{version}}
             type=raw,value=latest,enable=${{ !contains(github.ref_name, '-') }}
@@ -72,11 +67,8 @@ jobs:
     runs-on: marchvector
     permissions:
       contents: read
-      packages: write
     steps:
       - uses: actions/checkout@v4
-      - name: Login to GHCR
-        run: echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io -u ${{ github.actor }} --password-stdin
       - name: Sync chart version to release tag
         # The chart's appVersion → image.tag default, so chart + image stay in lockstep.
         run: |
@@ -84,8 +76,9 @@ jobs:
           yq -i ".version = \"$VERSION\" | .appVersion = \"$VERSION\"" deploy/helm/homepage/Chart.yaml
       - name: Package Helm chart
         run: helm package deploy/helm/homepage --destination /tmp/helm-charts
+      # Anonymous push to the in-cluster OCI registry (helm appends the chart name → .../charts/homepage).
       - name: Push Helm chart to OCI
-        run: helm push /tmp/helm-charts/homepage-*.tgz oci://ghcr.io/${{ github.repository_owner }}/charts
+        run: helm push /tmp/helm-charts/homepage-*.tgz oci://registry.ottercoders.dev/charts
 
   release:
     name: Publish release
@@ -96,7 +89,7 @@ jobs:
       - name: Write image reference
         run: |
           cat > image.txt <<EOF
-          Image: ghcr.io/${{ github.repository_owner }}/homepage:${{ needs.image.outputs.version }}
+          Image: registry.ottercoders.dev/marchvector/homepage:${{ needs.image.outputs.version }}
           Digest: ${{ needs.image.outputs.digest }}
           EOF
       - name: Create release
