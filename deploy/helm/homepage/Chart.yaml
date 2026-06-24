@@ -5,3 +5,4 @@ description: March Vector studio marketing site + legal pages (static, served by
 type: application
 version: 0.1.0
 appVersion: "0.1.0"
+kubeVersion: ">=1.25.0"
