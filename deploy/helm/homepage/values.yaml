@@ -5,12 +5,12 @@
 replicaCount: 2
 
 image:
-  repository: ghcr.io/marchvector/homepage
+  repository: registry.ottercoders.dev/marchvector/homepage
   # Defaults to the chart's appVersion when empty.
   tag: ""
   pullPolicy: IfNotPresent
 
-# Public ghcr image → normally empty. Add a pull secret only if the package is private.
+# In-cluster registry image (anonymous pull, LAN/in-cluster-only) → no pull secret needed.
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
