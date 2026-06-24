@@ -60,7 +60,7 @@ spec:
             httpGet:
               path: /healthz
               port: http
-            initialDelaySeconds: 10
+            initialDelaySeconds: 15
             periodSeconds: 20
           resources: {{- toYaml .Values.resources | nindent 12 }}
           # readOnlyRootFilesystem → Bun needs a writable scratch dir (the image
