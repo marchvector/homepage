@@ -33,6 +33,13 @@ jobs:
     runs-on: marchvector
     steps:
       - uses: actions/checkout@v4
+      # homepage depends on the marchvector-common library chart — pull it (and
+      # unpack, since helm won't load a type:library dep from a .tgz) so lint +
+      # template see it. Anonymous pull from the in-cluster registry.
+      - name: Build chart dependencies (pull + unpack marchvector-common)
+        run: |
+          helm dependency update deploy/helm/homepage
+          ( cd deploy/helm/homepage/charts && for t in marchvector-common-*.tgz; do tar xzf "$t" && rm "$t"; done )
       - name: helm lint
         run: helm lint deploy/helm/homepage
       - name: helm template (render smoke)

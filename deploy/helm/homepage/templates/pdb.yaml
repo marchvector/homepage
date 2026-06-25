@@ -1,18 +1,2 @@
 {{- /* SPDX-License-Identifier: MPL-2.0 */ -}}
-{{- /* PodDisruptionBudget — emitted only at replicaCount >= 2 (a PDB on one pod
-       blocks node drains). The site is stateless + multi-replica by default. */ -}}
-{{- if and .Values.pdb.enabled (ge (int .Values.replicaCount) 2) }}
-apiVersion: policy/v1
-kind: PodDisruptionBudget
-metadata:
-  name: {{ include "homepage.fullname" . }}
-  labels:
-    {{- include "homepage.labels" . | nindent 4 }}
-    app.kubernetes.io/component: homepage
-spec:
-  minAvailable: {{ .Values.pdb.minAvailable | default 1 }}
-  selector:
-    matchLabels:
-      {{- include "homepage.selectorLabels" . | nindent 6 }}
-      app.kubernetes.io/component: homepage
-{{- end }}
+{{- include "marchvector-common.pdb" (dict "ctx" . "component" "homepage") -}}
