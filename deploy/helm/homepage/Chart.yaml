@@ -6,3 +6,11 @@ type: application
 version: 0.1.0
 appVersion: "0.1.0"
 kubeVersion: ">=1.25.0"
+
+dependencies:
+  # Shared library chart — canonical serviceaccount / networkpolicy / pdb +
+  # securityContext snippets. In-cluster registry (pull works from the runner +
+  # cluster nodes; helm dependency update runs in CI, not off-cluster laptops).
+  - name: marchvector-common
+    version: "0.1.0"
+    repository: oci://registry.ottercoders.dev/charts

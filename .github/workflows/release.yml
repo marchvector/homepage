@@ -26,6 +26,13 @@ jobs:
           curl -sf -o /dev/null http://localhost:8080/
           curl -sf -o /dev/null http://localhost:8080/privacy
           curl -sf -o /dev/null http://localhost:8080/tos
+      # homepage depends on the marchvector-common library chart — pull it (and
+      # unpack, since helm won't load a type:library dep from a .tgz) so lint
+      # sees it. Anonymous pull from the in-cluster registry.
+      - name: Build chart dependencies (pull + unpack marchvector-common)
+        run: |
+          helm dependency update deploy/helm/homepage
+          ( cd deploy/helm/homepage/charts && for t in marchvector-common-*.tgz; do tar xzf "$t" && rm "$t"; done )
       - name: helm lint
         run: helm lint deploy/helm/homepage
 
@@ -74,6 +81,13 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           yq -i ".version = \"$VERSION\" | .appVersion = \"$VERSION\"" deploy/helm/homepage/Chart.yaml
+      # homepage depends on the marchvector-common library chart — pull it (and
+      # unpack, since helm won't load a type:library dep from a .tgz) so package
+      # bundles it. Anonymous pull from the in-cluster registry.
+      - name: Build chart dependencies (pull + unpack marchvector-common)
+        run: |
+          helm dependency update deploy/helm/homepage
+          ( cd deploy/helm/homepage/charts && for t in marchvector-common-*.tgz; do tar xzf "$t" && rm "$t"; done )
       - name: Package Helm chart
         run: helm package deploy/helm/homepage --destination /tmp/helm-charts
       # Anonymous push to the in-cluster OCI registry (helm appends the chart name → .../charts/homepage).
