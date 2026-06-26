@@ -1,0 +1,6 @@
+dependencies:
+- name: marchvector-common
+  repository: oci://registry.ottercoders.dev/charts
+  version: 0.1.2
+digest: sha256:19023ad8857bd5d2cda3f9be221a3bf01279fe9c25a7adb2a61a1cbeaa78ab6a
+generated: "2026-06-26T11:33:53.361316221-04:00"
