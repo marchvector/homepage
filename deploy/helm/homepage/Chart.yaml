@@ -12,5 +12,5 @@ dependencies:
   # securityContext snippets. In-cluster registry (pull works from the runner +
   # cluster nodes; helm dependency update runs in CI, not off-cluster laptops).
   - name: marchvector-common
-    version: "0.1.0"
+    version: "0.1.2"
     repository: oci://registry.ottercoders.dev/charts
