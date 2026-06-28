@@ -5,11 +5,11 @@
     "": {
       "name": "marchvector-homepage",
       "dependencies": {
-        "@marchvector/app-catalog": "^0.1.0",
+        "@marchvector/app-catalog": "^0.2.0",
       },
     },
   },
   "packages": {
-    "@marchvector/app-catalog": ["@marchvector/app-catalog@0.1.0", "https://nexus.ottercoders.dev/repository/npm-group/@marchvector/app-catalog/-/app-catalog-0.1.0.tgz", {}, "sha512-z4t8C6VZWf6xC2/jsfBGiAAIo3uZNIPiacKH01gK4qTBY16OX9uWmKE++R8zW82VOQhgxYvmosSUxb7WPihL8A=="],
+    "@marchvector/app-catalog": ["@marchvector/app-catalog@0.2.0", "https://nexus.ottercoders.dev/repository/npm-group/@marchvector/app-catalog/-/app-catalog-0.2.0.tgz", {}, "sha512-ot9EWq/BTFxxZVydGC472YimLokuuY3Wr5tpIauKZUYPY2gcZCHqkxx4ahWANiVnPGFjy2WTJFrSZUOieU3BAA=="],
   }
 }

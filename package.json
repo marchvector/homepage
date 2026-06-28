@@ -10,6 +10,6 @@
     "start": "bun run src/serve.ts"
   },
   "dependencies": {
-    "@marchvector/app-catalog": "^0.1.0"
+    "@marchvector/app-catalog": "^0.2.0"
   }
 }
