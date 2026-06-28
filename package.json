@@ -8,5 +8,8 @@
   "scripts": {
     "dev": "bun run --hot src/serve.ts",
     "start": "bun run src/serve.ts"
+  },
+  "dependencies": {
+    "@marchvector/app-catalog": "^0.1.0"
   }
 }
