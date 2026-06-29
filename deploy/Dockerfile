@@ -5,12 +5,12 @@
 # Bun runs the TypeScript directly and serves ./public. The only dependency is
 # @marchvector/app-catalog (the fleet app-launcher's single source of truth),
 # installed from the @marchvector Nexus registry via .npmrc in a build stage.
-FROM docker.io/oven/bun:1-slim AS deps
+FROM docker.io/oven/bun:1.3.13-slim AS deps
 WORKDIR /app
 COPY package.json bun.lock .npmrc ./
 RUN bun install --frozen-lockfile --production
 
-FROM docker.io/oven/bun:1-slim AS runtime
+FROM docker.io/oven/bun:1.3.13-slim AS runtime
 WORKDIR /app
 # readOnlyRootFilesystem in the chart → point Bun's writable paths at /tmp
 # (mounted as an emptyDir by the Deployment).
