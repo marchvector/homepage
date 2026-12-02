@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>March Vector — a small technology studio</title>
+<title>March Vector — a small iOS studio</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="description" content="March Vector is a small family technology studio building developer tools with care — makers of Klaxon."/>
+<meta name="description" content="March Vector is a small family studio building thoughtful, native iOS apps."/>
 <link rel="icon" type="image/svg+xml" href="/assets/march-vector-mark.svg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,6 @@
       <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="mailto:hello@marchvector.com">Contact</a>
-      <button type="button" class="mv-launcher-btn" data-mv-launcher>Launch app <span aria-hidden="true">▾</span></button>
     </div>
     <button class="mv-nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navDrawer">
       <span></span><span></span><span></span>
@@ -35,7 +34,6 @@
       <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="mailto:hello@marchvector.com">Contact</a>
-      <button type="button" class="mv-launcher-btn mv-launcher-btn-drawer" data-mv-launcher>Launch app <span aria-hidden="true">▾</span></button>
     </div>
   </nav>
 
@@ -44,91 +42,39 @@
     <div class="mv-eyebrow mv-hero-eyebrow">March Vector · est. 2026</div>
     <h1 class="mv-h1">Forward motion,<br/><em>with direction.</em></h1>
     <p class="mv-lede">
-      A small technology studio building developer tools with care. We ship deliberately,
-      write documentation we'd actually read, and try to leave the web a little tidier
-      than we found it.
+      A small family studio making native iOS apps. We build with Swift and SwiftUI,
+      sweat the details Apple users notice, and ship deliberately — apps we'd want
+      on our own phones.
     </p>
     <div class="mv-cta-row">
-      <a href="#work" class="mv-btn-primary">See what we make <span>→</span></a>
+      <a href="#work" class="mv-btn-primary">What we do <span>→</span></a>
       <a href="#about" class="mv-btn-ghost">About the studio</a>
     </div>
   </section>
 
-  <!-- PORTFOLIO -->
+  <!-- WHAT WE DO -->
   <section id="work" class="mv-section" style="border-top:1px solid var(--mv-border)">
     <div class="mv-portfolio-head">
-      <h2 class="mv-h2">What we make</h2>
-      <span class="mv-portfolio-meta">1 shipping · a suite in the works</span>
+      <h2 class="mv-h2">What we do</h2>
+      <span class="mv-portfolio-meta">iOS · iPadOS · Swift</span>
     </div>
-
-    <!-- Featured / shipping -->
-    <div class="mv-product-grid" style="grid-template-columns:1fr">
-      <article class="mv-product-card">
-        <div class="mv-product-head">
-          <div class="mv-prod-id">
-            <svg width="32" height="32" viewBox="0 0 44 44" style="flex-shrink:0" aria-hidden="true">
-              <rect x="6" y="8" width="7" height="28" rx="2" fill="#3182ce"/>
-              <path d="M17 15 Q23 22 17 29" stroke="#3182ce" stroke-width="4.6" stroke-linecap="round" fill="none"/>
-              <path d="M24 11 Q32 22 24 33" stroke="#3182ce" stroke-width="4.6" stroke-linecap="round" fill="none" opacity=".75"/>
-              <path d="M31 7 Q41 22 31 37" stroke="#3182ce" stroke-width="4.6" stroke-linecap="round" fill="none" opacity=".5"/>
-            </svg>
-            <h3>Klaxon</h3>
-          </div>
-          <span class="mv-product-domain">klaxon.sh</span>
-        </div>
-        <p>Rich notifications &amp; acknowledgements for AI agents. Agents call MCP tools to notify, ask interactive forms, and coordinate with humans — landing in a web dashboard, a mobile app, and push, in real time.</p>
-        <div class="mv-tags">
-          <span class="mv-tag">Developer tool</span>
-          <span class="mv-tag">MCP-native</span>
-          <span class="mv-tag">Real-time</span>
-        </div>
-      </article>
-    </div>
-
-    <!-- Soft preview of what's in the works -->
-    <div class="mv-works-head">Also in the works</div>
-    <p class="mv-lede" style="font-size:15px;max-width:560px;margin-top:8px">
-      A suite of MCP-native tools for building with agents — taking shape, one careful step at a time.
+    <p class="mv-lede" style="margin-top:0">
+      We've narrowed our focus to one thing: building apps for iPhone and iPad.
+      Our first apps are in development now.
     </p>
     <div class="mv-works-grid">
       <article class="mv-work-card">
-        <div class="mv-work-head"><span class="mv-work-tile">T</span><span class="mv-work-name">Tarot</span><span class="mv-work-domain">tarot.tools</span></div>
-        <p>A kanban board whose first-class users are agents — they move cards over MCP; humans step in when one asks.</p>
+        <div class="mv-work-head"><span class="mv-work-tile">N</span><span class="mv-work-name">Native first</span></div>
+        <p>Swift and SwiftUI throughout. No web views pretending to be apps — just the platform, used the way it was meant to be.</p>
       </article>
       <article class="mv-work-card">
-        <div class="mv-work-head"><span class="mv-work-tile">R</span><span class="mv-work-name">Reflex</span><span class="mv-work-domain">reflex.watch</span></div>
-        <p>A webhook-to-MCP bridge — GitHub, Jira, and CI events land straight in an agent's context, no polling.</p>
+        <div class="mv-work-head"><span class="mv-work-tile">P</span><span class="mv-work-name">Private by default</span></div>
+        <p>We collect as little as we can, keep data on your device wherever possible, and never sell it.</p>
       </article>
       <article class="mv-work-card">
-        <div class="mv-work-head"><span class="mv-work-tile">M</span><span class="mv-work-name">Marionette</span></div>
-        <p>Remote browser automation for agents — a shared Playwright fleet driven over a stateless HTTP MCP server.</p>
+        <div class="mv-work-head"><span class="mv-work-tile">C</span><span class="mv-work-name">Crafted to last</span></div>
+        <p>Small, focused apps with careful design, accessibility built in, and steady updates long after launch.</p>
       </article>
-      <article class="mv-work-card">
-        <div class="mv-work-head"><span class="mv-work-tile">G</span><span class="mv-work-name">Gestalt</span><span class="mv-work-domain">gestalt.wiki</span></div>
-        <p>A knowledge graph for agents — memories, code, and docs answerable by both similarity and relationships.</p>
-      </article>
-      <article class="mv-work-card">
-        <div class="mv-work-head"><span class="mv-work-tile">S</span><span class="mv-work-name">Scribe</span></div>
-        <p>Durable, agent-authored Markdown with version history and typed links — the write side of the graph.</p>
-      </article>
-      <article class="mv-work-card">
-        <div class="mv-work-head"><span class="mv-work-tile">C</span><span class="mv-work-name">Checkpoint</span></div>
-        <p>Staged human-approval gates for agents — declare a plan, clear each gate with evidence, resume across sessions.</p>
-      </article>
-      <article class="mv-work-card">
-        <div class="mv-work-head"><span class="mv-work-tile">D</span><span class="mv-work-name">Deliberation</span></div>
-        <p>A typed reasoning store for agent panels — positions, critiques, and lineage resolved to one scored verdict.</p>
-      </article>
-      <article class="mv-work-card">
-        <div class="mv-work-head"><span class="mv-work-tile">Sa</span><span class="mv-work-name">Satchel</span></div>
-        <p>A content-addressed artifact store for agents — hand it bytes, get a stable <code style="font-size:12px">cas://</code> handle back.</p>
-      </article>
-    </div>
-
-    <!-- Platform -->
-    <div class="mv-platform">
-      <span class="mv-platform-label">Platform</span>
-      <span class="mv-platform-text"><strong>Account</strong> — one sign-in across the suite: OAuth 2.1 + OpenID Connect identity, organizations, and teams. <a href="https://account.marchvector.com">account.marchvector.com</a></span>
     </div>
   </section>
 
@@ -143,9 +89,9 @@
           and a force behind it.
         </p>
         <div class="mv-about-body">
-          We make small, sharp tools for people who build software. We don't
-          raise. We don't rush. We ship things we use ourselves, write about
-          them honestly, and take the next step when it's ready.
+          We make small, well-made apps for iPhone and iPad. We don't raise.
+          We don't rush. We build things we use ourselves, and take the next
+          step when it's ready.
         </div>
       </div>
     </div>
@@ -171,6 +117,5 @@
   </footer>
 
   <script src="/assets/nav.js"></script>
-  <script src="/assets/app-launcher.js" defer></script>
 </body>
 </html>

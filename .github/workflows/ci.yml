@@ -15,10 +15,6 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
-      # serve.ts imports @marchvector/app-catalog (the app-launcher's single
-      # source of truth) from the @marchvector Nexus registry (see .npmrc).
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
       - name: Boot the server and check routes
         run: |
           PORT=8080 bun run src/serve.ts &
@@ -30,9 +26,6 @@ jobs:
           curl -sf -o /dev/null -w "/tos      %{http_code}\n" http://localhost:8080/tos
           curl -sf -o /dev/null -w "site.css  %{http_code}\n" http://localhost:8080/assets/site.css
           curl -sf -o /dev/null -w "nav.js    %{http_code}\n" http://localhost:8080/assets/nav.js
-          curl -sf -o /dev/null -w "launcher  %{http_code}\n" http://localhost:8080/assets/app-launcher.js
-          # The fleet app list must be injected into the home page (catalog-sourced).
-          curl -sf http://localhost:8080/ | grep -q 'window.__MV__' && echo "__MV__     injected"
           kill $SRV
 
   chart:

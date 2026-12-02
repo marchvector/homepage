@@ -4,37 +4,9 @@
 // else is served from disk with a sane content-type. No framework, no build.
 
 import { join, normalize } from "node:path";
-import { APPS, appMarkSvg, defaultAppUrl, type AppId } from "@marchvector/app-catalog";
 
 const PORT = Number(process.env.PORT ?? "8080");
 const ROOT = join(import.meta.dir, "../public");
-
-// Fleet app-launcher data — single-sourced from @marchvector/app-catalog so the
-// homepage never duplicates the suite list. Each app's public URL is overridable
-// server-side via HOMEPAGE_APP_URL_<ID> (e.g. HOMEPAGE_APP_URL_TAROT), else the
-// catalog default (`<id>.mvr.tools`, klaxon → klaxon.sh). The mark SVG is baked in
-// here so the client launcher stays dumb (no catalog code ships to the browser).
-function appUrl(id: AppId): string {
-  return process.env[`HOMEPAGE_APP_URL_${id.toUpperCase()}`] || defaultAppUrl(id);
-}
-
-const LAUNCHER_APPS = APPS.map((a) => ({
-  id: a.id,
-  name: a.name,
-  tag: a.tag,
-  url: appUrl(a.id),
-  markSvg: appMarkSvg(a.id, 30),
-}));
-
-// One <script> injected before </head> so the client launcher needs no extra
-// request. JSON is HTML-escaped at "<" to avoid prematurely closing the tag.
-const MV_BOOT = `<script>window.__MV__=Object.assign({},window.__MV__,{apps:${JSON.stringify(
-  LAUNCHER_APPS,
-).replace(/</g, "\\u003c")}});</script>`;
-
-function injectBoot(html: string): string {
-  return html.includes("</head>") ? html.replace("</head>", `${MV_BOOT}</head>`) : html;
-}
 
 const TYPES: Record<string, string> = {
   html: "text/html; charset=utf-8",
@@ -89,15 +61,11 @@ const server = Bun.serve({
       return Response.json({ ok: true, service: "marchvector-homepage" });
     }
 
-    // Pretty pages (also accept a trailing slash). Inject the fleet launcher
-    // boot script so the page ships the catalog-sourced app list inline.
+    // Pretty pages (also accept a trailing slash).
     const page = PAGES[path] ?? PAGES[path.replace(/\/$/, "")];
     if (page) {
       const res = await serveFile(page);
-      if (res) {
-        const html = injectBoot(await res.text());
-        return new Response(html, { headers: res.headers });
-      }
+      if (res) return res;
     }
 
     // Static assets and any direct file path.

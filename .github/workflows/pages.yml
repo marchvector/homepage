@@ -27,12 +27,6 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
-      # The app-launcher catalog lives on the private Nexus registry. If it's
-      # unreachable from GitHub-hosted runners the site still builds — the
-      # launcher just doesn't render.
-      - name: Install dependencies (best effort)
-        continue-on-error: true
-        run: bun install --frozen-lockfile
       - name: Build
         run: bun run build:static
       - name: Smoke check output
