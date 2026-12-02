@@ -6,7 +6,7 @@ display, a single march-green accent — recreated from the design-system "studi
 UI kit.
 
 ## Pages
-- `/` — studio homepage (hero, portfolio/Klaxon, about, footer)
+- `/` — studio homepage (hero, what we do — iOS apps, about, footer)
 - `/privacy` — Privacy Policy
 - `/tos` — Terms of Service
 
@@ -57,6 +57,4 @@ helmfile release pointing at the published chart and routes `marchvector.com`
 `.github/workflows/pages.yml` exports `public/` as a static site
 (`bun run build:static` → `dist/`, with `CNAME`=`marchvector.com`) and deploys
 it to GitHub Pages on every push to `main` (or manually via *Run workflow*).
-It runs on GitHub-hosted runners, so it doesn't depend on the cluster. If the
-private `@marchvector/app-catalog` package can't be installed there, the site
-still builds — only the nav app-launcher is omitted.
+It runs on GitHub-hosted runners, so it doesn't depend on the cluster.

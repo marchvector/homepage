@@ -18,11 +18,6 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
-      - name: Install deps
-        # serve.ts now imports @marchvector/app-catalog (the fleet app list for
-        # the nav launcher) — install from Nexus (scope config in .npmrc) before
-        # booting, or the smoke boot fails with "Cannot find module".
-        run: bun install --frozen-lockfile
       - name: Boot the server and check routes
         run: |
           PORT=8080 bun run src/serve.ts &
