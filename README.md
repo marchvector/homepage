@@ -52,3 +52,11 @@ Cut a release with `git tag v0.1.0 && git push origin v0.1.0`; infra then runs a
 helmfile release pointing at the published chart and routes `marchvector.com`
 (apex + `www`) at the service. This is the apex that
 `account.marchvector.com/privacy|/tos` redirect to — keep both live together.
+
+### GitHub Pages (static fallback)
+`.github/workflows/pages.yml` exports `public/` as a static site
+(`bun run build:static` → `dist/`, with `CNAME`=`marchvector.com`) and deploys
+it to GitHub Pages on every push to `main` (or manually via *Run workflow*).
+It runs on GitHub-hosted runners, so it doesn't depend on the cluster. If the
+private `@marchvector/app-catalog` package can't be installed there, the site
+still builds — only the nav app-launcher is omitted.

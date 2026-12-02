@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: MPL-2.0
+# Deploy the static homepage to GitHub Pages (marchvector.com).
+# Runs on GitHub-hosted runners so it doesn't depend on the self-hosted
+# marchvector pool or the in-cluster registry being up.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build static site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      # The app-launcher catalog lives on the private Nexus registry. If it's
+      # unreachable from GitHub-hosted runners the site still builds — the
+      # launcher just doesn't render.
+      - name: Install dependencies (best effort)
+        continue-on-error: true
+        run: bun install --frozen-lockfile
+      - name: Build
+        run: bun run build:static
+      - name: Smoke check output
+        run: |
+          set -e
+          for f in index.html privacy.html tos.html 404.html CNAME assets/site.css assets/nav.js; do
+            test -s "dist/$f" || { echo "missing dist/$f"; exit 1; }
+            echo "ok  $f"
+          done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
