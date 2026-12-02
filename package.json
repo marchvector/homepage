@@ -1,13 +1,14 @@
 {
   "name": "marchvector-homepage",
   "version": "0.1.0",
-  "description": "March Vector studio homepage + privacy/terms — static site served by a tiny Bun server.",
+  "description": "March Vector studio homepage + privacy/terms \u2014 static site served by a tiny Bun server.",
   "type": "module",
   "private": true,
   "license": "MPL-2.0",
   "scripts": {
     "dev": "bun run --hot src/serve.ts",
-    "start": "bun run src/serve.ts"
+    "start": "bun run src/serve.ts",
+    "build:static": "bun run scripts/build-static.ts"
   },
   "dependencies": {
     "@marchvector/app-catalog": "^0.2.0"
